@@ -2,9 +2,8 @@
 
 Scripted generation, refinement and export of **Delft3D FM / D-Flow FM** meshes, without the graphical interface.
 
-Most Delft3D FM users build their mesh in RGFGRID or the Delft3D FM GUI. That is hard to reproduce, hard to vary
-systematically (grid-convergence studies, parameter sweeps, many model variants), and impossible on an HPC cluster.
-`dfm-meshbuilder` does the same steps from a few lines of Python or a small TOML file:
+Delft3D FM users build their mesh in RGFGRID or the Delft3D FM GUI. That is hard to reproduce, to vary systematically (grid-convergence studies, parameter sweeps, many model variants), and to incorporate on an HPC cluster.
+`dfm-meshbuilder` does the same steps from Python or a small TOML file:
 
 - **structured orthogonal Cartesian meshes** with grid lines clustered around a feature (a structure, a floating
   cover, a wake), with no hanging nodes and no transition cells: the refinement extends along whole grid lines;
