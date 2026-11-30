@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dfm-meshbuilder"
+version = "0.1.0"
+description = "Scripted (GUI-free) generation, refinement and export of Delft3D FM / D-Flow FM meshes"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Marta Amorós i Trepat" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24",
+    "xarray>=2023.1",
+    "xugrid>=0.12",
+    "netCDF4>=1.6",
+]
+keywords = ["Delft3D FM", "D-Flow FM", "mesh", "grid", "UGRID", "MeshKernel", "hydrodynamics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Hydrology",
+]
+
+[project.optional-dependencies]
+unstructured = ["meshkernel>=6.0"]
+plot = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "meshkernel>=6.0", "matplotlib>=3.7"]
+all = ["meshkernel>=6.0", "matplotlib>=3.7"]
+
+[project.scripts]
+dfm-meshbuilder = "dfm_meshbuilder.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

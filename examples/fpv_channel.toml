@@ -1,0 +1,32 @@
+# Straight channel with a 500 m x 40 m floating structure (the mesh of the FPV current study).
+# Coarse 10 x 8 m; x2 (5 x 4 m) for |y| <= 32 m from 5 m upstream of the floater to 150 m behind it;
+# x4 (2.5 x 2 m) over the floater width from 5 m upstream to 45 m behind it.
+#   dfm-meshbuilder examples/fpv_channel.toml [--mesh-factor 2] [--plot mesh.png]
+
+[domain]
+x0 = 0.0
+y0 = -40.0
+x1 = 860.0
+y1 = 40.0
+dx = 10.0
+dy = 8.0
+
+[[refine]]
+x0 = 55.0
+y0 = -32.0
+x1 = 705.0
+y1 = 32.0
+factor = 2
+
+[[refine]]
+x0 = 55.0
+y0 = -20.0
+x1 = 605.0
+y1 = 20.0
+factor = 4
+
+[output]
+folder = "output/fpv_channel"
+net = "domain_net.nc"
+grd = "domain.grd"
+pol = "domain.pol"

@@ -1,0 +1,14 @@
+name: dfm-meshbuilder
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.11
+  - numpy
+  - xarray
+  - netcdf4
+  - xugrid
+  - matplotlib
+  - pytest
+  - pip
+  - pip:
+      - meshkernel
