@@ -173,6 +173,10 @@ Outputs go to `examples/output/` (not tracked by git).
 
 If you use this code, please cite the repository (see `CITATION.cff`) and the paper it was developed for.
 
+## Acknowledgements
+
+Parts of this code and its documentation were developed with the assistance of Claude (Anthropic). All code was reviewed and tested by the author.
+
 ## License
 
 MIT, see `LICENSE`. MeshKernelPy, xugrid and D-Flow FM are separate projects by Deltares with their own licences.
