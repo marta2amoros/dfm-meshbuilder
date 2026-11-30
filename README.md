@@ -135,17 +135,39 @@ Outputs go to `examples/output/` (not tracked by git).
 
 ## Notes and good practice
 
-- **Orthogonality and smoothness.** D-Flow FM is most accurate on orthogonal meshes (`mesh_report` orthogonality
-  ~0) whose neighbouring cells differ by a factor of at most ~1.4 in size. A structured mesh is orthogonal by
-  construction. The size jump at the edge of a refinement box equals the ratio of the spacings, so nest boxes
-  (factor 2 inside factor 4) for a gradual transition and stagger their edges.
-- **Hanging nodes.** Structured refinement has none. Polygon refinement (`refine_in_polygon`) connects them with
-  right triangles, which keeps an orthogonal Cartesian mesh orthogonal (see the docstring).
-- **Grid-convergence studies.** `mesh_factor` scales every spacing while the refined regions stay where they are,
-  so a series 0.5 / 1 / 2 is a systematic refinement with ratio 2 (Celik et al., 2008, J. Fluids Eng. 130, 078001).
-- **Time step.** D-Flow FM chooses the time step from the Courant number (`CFLMax`), so halving the cell size
-  roughly halves the time step: a twice finer 2-D mesh costs about 8x.
-- **Coordinates.** `write_net(..., epsg=...)` for projected models; the default is a local Cartesian system.
+- **Orthogonality and smoothness.** D-Flow FM defines orthogonality as the cosine of the angle between a flow link
+  and a net link (ideally 0) and smoothness as the ratio of the areas of two adjacent cells (ideally 1)
+  (Deltares, 2024a, Sect. 4.1). The D-Flow FM manual advises orthogonality values around 0.01, preferably lower
+  (Deltares, 2024a, Sect. 6.10). The RGFGRID manual gives, as examples, 0.02-0.04 in the inner model area of
+  regular grids and < 0.001 for irregular grids, adjacent grid-element length ratios preferably below 1.2 in the
+  area of interest, and aspect ratios in [1, 2] unless the flow is predominantly along one of the grid lines
+  (Deltares, 2024b, Sect. 5.4.7). `mesh_report` computes these quantities.
+- **Structured meshes.** A mesh of rectangles is orthogonal by construction (orthogonality 0). The size jump at the
+  edge of a refinement box equals the ratio of the spacings on either side. Recommendation: nest boxes (a finer
+  box inside a coarser one) and avoid boxes that start on the same grid line, so the spacing changes in steps.
+- **Hanging nodes.** Structured refinement creates none, because refinement extends along whole grid lines.
+  Polygon refinement (`refine_in_polygon`, MeshKernelPy) connects them with transition triangles; on the
+  Cartesian test meshes of this repository these triangles kept orthogonality at 0. Check `mesh_report` for
+  other meshes.
+- **Grid-convergence studies.** `mesh_factor` divides every spacing by the same factor while the refined regions
+  stay in place, so mesh factors 0.5 / 1 / 2 give a systematic refinement with ratio 2. Celik et al. (2008)
+  recommend refinement ratios greater than 1.3.
+- **Computational cost.** D-Flow FM limits the time step with a maximum Courant number (`CFLMax` in the MDU).
+  General trend, not a guarantee: when the time step is Courant-limited, halving the horizontal cell size
+  roughly halves the time step, so a mesh twice as fine in x and y costs roughly 8 times more.
+- **Coordinates.** The default is a local Cartesian system (EPSG 0), the case used with D-Flow FM so far.
+  `write_net(..., epsg=..., crs_name=...)` stores another EPSG code and name, but projected coordinates have not
+  been tested in D-Flow FM.
+
+## References
+
+- Celik, I. B., Ghia, U., Roache, P. J., Freitas, C. J., Coleman, H., and Raad, P. E. (2008). Procedure for
+  estimation and reporting of uncertainty due to discretization in CFD applications. *Journal of Fluids
+  Engineering*, 130(7), 078001. https://doi.org/10.1115/1.2960953
+- Deltares (2024a). *D-Flow Flexible Mesh User Manual*, Delft3D FM Suite 2D3D 2024, version 2024, revision 79062.
+  Deltares, Delft, The Netherlands.
+- Deltares (2024b). *RGFGRID User Manual*, version 7.00, revision 78359 (Delft3D FM Suite 2024.03). Deltares,
+  Delft, The Netherlands.
 
 ## Citation
 
